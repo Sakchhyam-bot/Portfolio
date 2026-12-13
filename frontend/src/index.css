@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+/* Design tokens. Dark is the default; the light palette is the warm paper
+   look of the previous site, so both themes share one identity. */
+:root {
+  color-scheme: dark;
+  --bg: #100f0d;
+  --surface: #181714;
+  --raised: #211f1b;
+  --line: #2b2924;
+  --line-strong: #3d3a33;
+  --ink: #ece8e1;
+  --muted: #a8a298;
+  --faint: #878178;
+  --accent: #e2a458;
+  --ok: #86b97f;
+  --danger: #ec8478;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f3ee;
+  --surface: #efe9e1;
+  --raised: #e7e0d6;
+  --line: #ddd5ca;
+  --line-strong: #c6bcae;
+  --ink: #1c1814;
+  --muted: #564d44;
+  --faint: #766b60;
+  --accent: #96560d;
+  --ok: #3f6a3a;
+  --danger: #a0432a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Small monospace label used above headings and for metadata. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .display {
+    font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 560;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    font-weight: 560;
+  }
+
+  /* Underlined text link that picks up the accent on hover. */
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.25em;
+    transition:
+      color 0.15s,
+      text-decoration-color 0.15s;
+  }
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The resume page doubles as a printable document. */
+@media print {
+  :root,
+  [data-theme] {
+    --bg: #fff;
+    --surface: #fff;
+    --raised: #fff;
+    --line: #d4d4d4;
+    --line-strong: #a3a3a3;
+    --ink: #111;
+    --muted: #333;
+    --faint: #555;
+    --accent: #111;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    font-size: 11pt;
+  }
+}
