@@ -12,6 +12,10 @@ Netlify cannot run Django or PostgreSQL. It only serves the built React files, w
 
 > Free plans change. Check each service's pricing page before you start.
 
+## The site works before the API exists
+
+The repository includes a saved copy of the content (`frontend/src/data/snapshot.json`) and the seeded images (`frontend/public/seed/`). Netlify can therefore build and show every page from `main` even with no API deployed. Until the API is deployed and `VITE_API_URL` is set in Netlify, two things do not work: the **contact form** (it shows an error instead of sending) and the **dashboard login**. Steps 1 to 3 below fix that.
+
 ## What "free" costs you
 
 Read this before deciding. None of it stops the site from working.

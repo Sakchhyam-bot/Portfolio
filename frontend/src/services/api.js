@@ -13,9 +13,17 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// A static host answers unknown paths with the HTML page. Treat that as "no API".
+function requireJson(response) {
+  if (response.status !== 204 && typeof response.data !== 'object') {
+    throw new Error('The API did not return JSON')
+  }
+  return response
+}
+
 // On an expired access token, refresh once and replay the request.
 let refreshing = null
-api.interceptors.response.use(undefined, async (error) => {
+api.interceptors.response.use(requireJson, async (error) => {
   const { config, response } = error
   const { refresh } = getTokens()
   const isAuthCall = config?.url?.startsWith('/auth/token')
